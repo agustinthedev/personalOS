@@ -300,7 +300,7 @@ option { color: var(--text); background: var(--surface); }
   border: 0;
   pointer-events: none;
 }
-.dock-items, .dock-theme {
+.dock-items, .dock-theme, .dock-language {
   display: flex;
   align-items: center;
   gap: 3px;
@@ -315,7 +315,9 @@ option { color: var(--text); background: var(--surface); }
   pointer-events: auto;
 }
 .dock-items { grid-column: 2; justify-self: center; }
-.dock-theme { grid-column: 3; justify-self: end; min-width: 0; }
+.dock-settings { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 7px; pointer-events: none; }
+.dock-settings > * { pointer-events: auto; }
+.dock-theme, .dock-language { min-width: 0; }
 .dock button { min-width: 72px; min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 5px 9px; color: var(--muted); background: transparent; border: 0; border-radius: 16px; font-size: 12px; font-weight: 550; }
 .dock button:hover { color: var(--text); background: color-mix(in srgb, var(--surface-muted) 72%, transparent); }
 .dock button.dock-active { color: var(--accent); background: var(--accent-soft); }
@@ -325,6 +327,9 @@ option { color: var(--text); background: var(--surface); }
 .dock-theme button { min-width: 88px; min-height: 46px; flex-direction: row; gap: 7px; padding: 6px 11px; font-size: 13px; }
 .dock-theme button svg { width: 18px; height: 18px; }
 .dock-theme button.theme-selected { color: var(--accent); background: var(--accent-soft); }
+.dock-language { gap: 2px; padding: 4px; border-radius: 17px; }
+.dock-language button { min-width: 42px; min-height: 38px; flex-direction: row; padding: 4px 8px; font-size: 12px; }
+.dock-language button.language-selected { color: var(--accent); background: var(--accent-soft); }
 
 .overlay { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0, 0, 0, .38); backdrop-filter: blur(5px); }
 .modal { width: min(540px, 100%); max-height: 92dvh; overflow: auto; padding: 26px; color: var(--text); background: var(--surface-raised); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 24px 80px rgba(0, 0, 0, .26); }
@@ -363,7 +368,7 @@ option { color: var(--text); background: var(--surface); }
   .detail-meta > div:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 680px) {
-  .app-shell { padding-bottom: 102px; }
+  .app-shell { padding-bottom: 146px; }
   .app-header { min-height: 56px; grid-template-columns: 1fr auto; gap: 10px; padding-inline: 15px; }
   .app-brand { font-size: 16px; }
   .app-symbol svg { width: 19px; height: 19px; }
@@ -420,14 +425,17 @@ option { color: var(--text); background: var(--surface); }
   .detail-actions { gap: 7px; }
   .detail-actions .primary, .detail-actions .secondary { min-height: 40px; padding: 8px 11px; font-size: 13px; }
   .inline-alert { width: calc(100% - 28px); margin-top: 10px; font-size: 13px; }
-  .dock { left: 50%; right: auto; width: max-content; transform: translateX(-50%); display: flex; gap: 5px; padding: 0; }
+  .dock { left: 8px; right: 8px; width: auto; transform: none; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 0; }
   .dock-items { gap: 0; padding: 4px; border-radius: 19px; }
+  .dock-settings { display: flex; justify-self: auto; gap: 5px; }
   .dock button { min-width: 51px; min-height: 48px; padding: 3px 5px; gap: 3px; font-size: 10px; }
   .dock button svg { width: 18px; height: 18px; }
   .dock-theme { gap: 1px; padding: 4px; border-radius: 19px; }
   .dock-theme button { min-width: 38px; min-height: 48px; padding: 4px; }
   .dock-theme button span { display: none; }
   .dock-theme button svg { width: 18px; height: 18px; }
+  .dock-language { gap: 1px; padding: 4px; border-radius: 17px; }
+  .dock-language button { min-width: 40px; min-height: 44px; padding: 4px 7px; font-size: 12px; }
   .modal { padding: 21px; border-radius: 17px; }
 }
 @media (max-width: 380px) {
