@@ -1,8 +1,10 @@
-# Local Job Radar automations
+# Job Radar task templates
 
-This folder contains local copies of the ChatGPT automations that populate and process Job Radar. The prompt files are excluded from the public GitHub repository because they include personal job-search and compensation preferences. They remain available in this local checkout.
+This folder contains generic English templates based on the two tasks currently attached to the Job Radar Site:
 
-- `radar-oportunidades-laborales.md`: active weekday Job Radar search automation.
-- `cvs-solicitados.md`: active hourly check for pending CV requests.
+- `job-discovery.md`: research, evaluate, and save matching job opportunities.
+- `resume-generation.md`: prepare a tailored resume when the app has a pending request.
 
-The original automations continue to run in ChatGPT; these files are reference copies and do not change their schedules.
+These files are repository templates. They do not modify the prompts or schedules configured in ChatGPT Sites.
+
+Before reuse, replace every `[INSERT ...]` placeholder with the correct Site URL, tool names, data contract, and user-defined criteria. Keep real names, personal profile data, live URLs, project identifiers, and credentials out of generic templates. Store environment-specific values in an appropriate private configuration.

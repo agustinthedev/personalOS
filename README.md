@@ -1,14 +1,14 @@
 # Personal OS
 
-This repository is being reshaped into a collection of small applications, with a central Personal OS dashboard planned for the repository root. The dashboard has not been created yet.
+This repository holds source code and documentation for a collection of independent applications. A central Personal OS dashboard is planned for the repository root but has not been created yet.
 
 ## Applications
 
-- [`apps/job-radar`](apps/job-radar/README.md): source for the existing Job Radar ChatGPT Site, taken from published Site source version 13.
+- [`apps/job-radar`](apps/job-radar/README.md): source for the existing Job Radar ChatGPT Site, based on published Site version 13.
 - Future Sites such as Blog and Portfolio can live in their own `apps/<name>/` folders.
 
 Each Site keeps its own framework configuration and lockfile. Site access (public or private) is configured in ChatGPT Sites and is separate from this GitHub repository's visibility.
 
-## Job Radar task prompts
+## Job Radar task templates
 
-The two ChatGPT automation prompts used with Job Radar are saved in `apps/job-radar/tasks/` in the local checkout. They contain personal employment preferences and compensation thresholds, so those prompt files are excluded from this public GitHub repository. Their folder and handling are described in [`apps/job-radar/tasks/README.md`](apps/job-radar/tasks/README.md).
+Generic English templates for the two Site-linked Job Radar tasks are stored in [`apps/job-radar/tasks/`](apps/job-radar/tasks/README.md). Replace the documented placeholders before reusing them. These repository templates do not update or replace the schedules and prompts configured in ChatGPT Sites.

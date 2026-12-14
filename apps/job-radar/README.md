@@ -1,10 +1,8 @@
 # Job Radar
 
-This directory mirrors the source of the existing Job Radar Site. It was copied from published Site version 13 (`d747713a663b6005e6cfe35387fa1cc5781601b0`) so the repository and hosted application can be maintained together.
+This directory contains the source for the existing Job Radar Site, based on published Site version 13. Keep this app isolated from the future dashboard and other Sites in the Personal OS repository.
 
-- Site project ID: `appgprj_6b0e35bf98088191a427457bdbca1c7d` (also recorded in `.openai/hosting.json`).
-- Live URL: <https://jobs.agustin.click>.
-- The site's visitor access is managed by ChatGPT Sites and does not follow this repository's GitHub visibility.
+The `.openai/hosting.json` file contains the Site binding required by the Sites workflow. Preserve it when preparing source for the existing Site. Visitor access is managed by ChatGPT Sites and does not follow this repository's GitHub visibility.
 
 ## Local development
 
@@ -16,6 +14,16 @@ npm ci
 npm run dev
 ```
 
-Use the Sites workflow for builds and publication. The code and Site's runtime data are separate: this directory contains source, not live D1 data, runtime secrets, or generated deployment output.
+Use the Sites workflow for builds and publication. This directory contains source, not live D1 data, runtime secrets, or generated deployment output.
 
-The local copies of the two ChatGPT automations are under `tasks/`. Their prompt files are intentionally git-ignored because they include personal job-search criteria.
+The `tasks/` directory contains generic English templates for the two Site-linked automations. Review its README and replace the setup placeholders before reuse. Editing these files does not change the active Site automations.
+
+## Source structure
+
+- `app/`: Site routes, application UI, and API handlers.
+- `db/` and `drizzle/`: D1 access, schema, and migrations.
+- `lib/`: Job Radar data operations, connector contracts, and PDF generation.
+- `scripts/` and `vite.config.ts`: Sites development, connector preview, and build support.
+- `worker/index.ts`: required Cloudflare Worker entry point referenced by `vite.config.ts`; it is part of the current Site runtime, not leftover sample code.
+
+Optional starter material and unused generated UI components have been removed.

@@ -1,51 +1,50 @@
-# Job Radar — concepto visual basado en Apple HIG
+# Job Radar: Apple HIG-Inspired Visual Direction
 
-Actualizado: 2026-12-11  
-Alcance: nueva dirección visual y reorganización del ritmo de lectura, manteniendo los datos y acciones actuales. La navegación inferior flotante y el selector de apariencia quedan porque el usuario los eligió.
+Last updated: December 11, 2026
+Scope: visual direction and reading hierarchy for the existing data and actions. Keep the floating bottom navigation and appearance selector because they were selected as product requirements.
 
-## Referencias oficiales
+## Official references
 
-- [Apple HIG — Design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles)
-- [Apple HIG — Layout](https://developer.apple.com/design/human-interface-guidelines/layout)
-- [Apple HIG — Materials](https://developer.apple.com/design/human-interface-guidelines/materials)
-- [Apple HIG — Lists and tables](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables)
-- [Apple HIG — Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars)
-- [Apple HIG — Typography](https://developer.apple.com/design/human-interface-guidelines/typography)
-- [Apple HIG — Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode)
+- [Apple HIG: Design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles)
+- [Apple HIG: Layout](https://developer.apple.com/design/human-interface-guidelines/layout)
+- [Apple HIG: Materials](https://developer.apple.com/design/human-interface-guidelines/materials)
+- [Apple HIG: Lists and tables](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables)
+- [Apple HIG: Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars)
+- [Apple HIG: Typography](https://developer.apple.com/design/human-interface-guidelines/typography)
+- [Apple HIG: Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode)
 
-## Dirección
+## Direction
 
-La experiencia se plantea como una app de productividad del ecosistema Apple: lectura inmediata, controles familiares, tipografía de sistema, alineación precisa y espacio visible entre grupos. Se aplican principios de HIG; no se replica una pantalla de un producto de Apple.
+The experience should feel like a productivity app from the Apple ecosystem: immediate to read, familiar to control, set in system typography, precisely aligned, and spaced clearly by group. Apply Human Interface Guidelines principles without copying a specific Apple product screen.
 
-## Jerarquía y composición
+## Hierarchy and composition
 
-1. Una barra superior compacta agrupa marca, privacidad, hora y actualización.
-2. El encabezado pone “Oportunidades” y el conteo pendiente al frente. La frecuencia de búsqueda queda como información secundaria.
-3. Las métricas forman una banda tipográfica sin tarjetas individuales, dividida por separadores finos. El radar es secundario frente a la cantidad pendiente y la mejor compatibilidad.
-4. Búsqueda, modalidad y estado se encuentran en una barra de controles.
-5. El área principal es una vista lista + detalle. La lista permite recorrer ofertas; el inspector presenta datos, evaluación y acciones de la seleccionada.
-6. La navegación flotante conserva cuatro secciones con icono y etiqueta. La apariencia usa un selector segmentado explícito “Claro / Oscuro” con iconos de sol y luna.
+1. A compact top bar groups the brand, privacy state, time, and refresh action.
+2. The heading puts “Opportunities” and the pending count first. Search cadence stays secondary.
+3. Metrics form a typographic band without individual cards, separated by fine dividers. The radar visualization is secondary to pending count and best match.
+4. Search, work arrangement, and review state share a control bar.
+5. The main area uses a list and detail inspector. The list supports scanning opportunities; the inspector shows information, evaluation, and actions for the selected item.
+6. Floating navigation keeps four sections with an icon and label. Appearance uses an explicit segmented “Light / Dark” control with sun and moon icons.
 
-## Espaciado y agrupación del detalle
+## Spacing and detail grouping
 
-- La escala base usa 8, 12, 16, 20, 24 y 32 px.
-- Remuneración, confianza y fecha de publicación son tarjetas independientes, con separación entre ellas y relleno suficiente alrededor de etiqueta y valor.
-- “La oportunidad”, “Coincidencias” y “Brechas” tienen márgenes y relleno internos propios. Las tarjetas de coincidencias y brechas tienen además una separación visible entre sí.
-- El contenido tiene superficies opacas y contraste legible. El desenfoque se limita a las barras de navegación y herramientas flotantes.
-- Botones, campos y controles mantienen áreas activas claras, estados de foco visibles y etiquetas accesibles.
+- Use an 8, 12, 16, 20, 24, and 32 px spacing scale.
+- Salary, confidence, and publication date are separate cards with visible gaps and enough padding around each label and value.
+- “The opportunity,” “Matches,” and “Gaps” each have their own margins and internal padding. The Matches and Gaps cards also have visible space between them.
+- Keep content surfaces opaque and text contrast readable. Limit blur to floating navigation and tools.
+- Give buttons, fields, and controls clear hit areas, visible focus states, and accessible labels.
 
-## Color, tipografía y adaptación
+## Color, typography, and responsive behavior
 
-- Claro: fondo gris agrupado, superficies blancas, texto oscuro y azul de sistema para selección/acción.
-- Oscuro: fondo negro, superficies de elevación carbón y azul adaptado.
-- Verde indica una búsqueda activa. El color no es el único medio para indicar selección o estado.
-- Se prioriza la pila tipográfica del sistema. Cuerpo de lectura a 15–16 px y metadatos secundarios a 13–14 px.
-- En pantallas pequeñas, el resumen se reordena, metadatos pasan a dos columnas y la lista/detalle se apilan. El dock compacta las etiquetas del selector de tema y conserva sus nombres accesibles.
+- Light appearance: grouped gray background, white surfaces, dark text, and system blue for selection and actions.
+- Dark appearance: black background, charcoal elevated surfaces, and adapted blue accents.
+- Green indicates an active search. Do not use color as the only way to show selection or status.
+- Prefer the system font stack. Use 15–16 px for reading text and 13–14 px for secondary metadata.
+- On small screens, reorder the summary, arrange metadata in two columns, and stack the list and detail views. The dock may compact the appearance labels while preserving accessible names.
 
-## Criterios para revisar
+## Review criteria
 
-- Ningún texto puede tocar el borde de su tarjeta.
-- Las tres tarjetas de datos del detalle y las tarjetas de evaluación necesitan gap entre sí y padding interno; el padding no sustituye la separación entre elementos.
-- El selector de apariencia debe ocupar solo el ancho de sus opciones; cada icono debe quedar junto a su etiqueta.
-- Evitar gradientes decorativos, brillos tipo glow, paneles translúcidos en el contenido, radios excesivos y componentes heredados por inercia.
-
+- No text should touch a card edge.
+- The three detail metadata cards and evaluation cards need both inter-card gaps and internal padding; padding does not replace spacing between cards.
+- The appearance control should be only as wide as its options, with each icon next to its label.
+- Avoid decorative gradients, glow effects, translucent content panels, excessive corner radii, and inherited components kept by inertia.
