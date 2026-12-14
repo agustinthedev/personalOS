@@ -1,0 +1,4 @@
+import { state,save,requestCV } from "@/lib/radar";
+export const dynamic="force-dynamic";
+export async function GET(req:Request){if(!req.headers.get("oai-authenticated-user-id"))return Response.json({error:"No autorizado"},{status:401});return Response.json(await state());}
+export async function POST(req:Request){if(!req.headers.get("oai-authenticated-user-id"))return Response.json({error:"No autorizado"},{status:401});const a:any=await req.json();if(a.action==="request_cv"){try{return Response.json(await requestCV(a.id,a.language));}catch(e){return Response.json({error:String(e)},{status:400});}}if(a.action==="profile"){await save("profile","profile",a.profile);return Response.json({ok:true});}if(a.action==="seen"){const j=(await state()).jobs.find(x=>x.id===a.id);if(j)await save("job:"+j.id,"job",{...j,seen:!!a.seen});return Response.json({ok:!!j});}return Response.json({error:"Invalid action"},{status:400});}
